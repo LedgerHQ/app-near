@@ -1,6 +1,6 @@
 [package]
 name = "near"
-version = "2.6.1"
+version = "2.6.2"
 authors = ["dj8yf0ul", "polyprogrammist"]
 edition = "2021"
 
@@ -10,6 +10,7 @@ curve = ["ed25519"]
 flags = "0x800"
 path = ["44'/397'"]
 name = "NEAR"
+builtin_target = true
 
 [package.metadata.ledger.nanox]
 icon = "icons/app_near_14px.gif"
@@ -27,7 +28,7 @@ icon = "icons/app_near_40px.gif"
 icon = "icons/app_near_32px.png"
 
 [dependencies]
-ledger_device_sdk =  { version = "1.42.2", features = [] }
+ledger_device_sdk =  { version = "1.47.1", features = [] }
 hex = { version = "0.4.3", default-features = false, features = ["serde"] }
 bs58 = { version = "0.5.0", default-features = false }
 borsh =  { version = "0.1.0", path = "./borsh" }
@@ -53,4 +54,4 @@ debug = ["ledger_device_sdk/debug", "ledger_device_sdk/log_trace"]
 speculos = ["ledger_device_sdk/speculos"]
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("apex_p", "stax", "flex", "nanox", "nanosplus"))'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(ledger_device, values("apex_p", "stax", "flex", "nanox", "nanosplus"))'] }

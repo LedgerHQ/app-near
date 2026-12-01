@@ -25,7 +25,7 @@ pub type U32Buffer = [u8; 10];
 /// `args` that do not fit are rejected before the review.
 ///
 /// The value bounds what one review can show in full on every supported device;
-/// it is not a protocol limit. Raising it for a target (`#[cfg(target_os = "...")]`)
+/// it is not a protocol limit. Raising it for a target (`#[cfg(ledger_device = "...")]`)
 /// requires the review of that target to still display the whole value.
 pub type FnCallHexDisplay = HexDisplay<200>;
 
@@ -35,7 +35,7 @@ pub type FnCallHexDisplay = HexDisplay<200>;
 /// `args` that do not fit are rejected before the review.
 ///
 /// The value bounds what one review can show in full on every supported device;
-/// it is not a protocol limit. Raising it for a target (`#[cfg(target_os = "...")]`)
+/// it is not a protocol limit. Raising it for a target (`#[cfg(ledger_device = "...")]`)
 /// requires the review of that target to still display the whole value.
 pub type FnCallCappedString = CappedString<200>;
 
@@ -45,7 +45,7 @@ pub type FnCallCappedString = CappedString<200>;
 /// A list that does not fit is rejected during parsing.
 ///
 /// The value bounds what one review can show in full on every supported device;
-/// it is not a protocol limit. Raising it for a target (`#[cfg(target_os = "...")]`)
+/// it is not a protocol limit. Raising it for a target (`#[cfg(ledger_device = "...")]`)
 /// requires the review of that target to still display the whole value.
 pub type MethodNamesBuffer = Buffer<210>;
 
@@ -55,6 +55,6 @@ pub type MethodNamesBuffer = Buffer<210>;
 /// A `message` that does not fit is rejected before the review.
 ///
 /// The value bounds what one review can show in full on every supported device;
-/// it is not a protocol limit. Raising it for a target (`#[cfg(target_os = "...")]`)
+/// it is not a protocol limit. Raising it for a target (`#[cfg(ledger_device = "...")]`)
 /// requires the review of that target to still display the whole value.
 pub type NEP413CappedString = CappedString<400>;

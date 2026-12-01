@@ -1,11 +1,19 @@
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use crate::app_ui::logo::NEAR_LOGO;
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::{
     CenteredInfo, CenteredInfoStyle, Field, InfoButton, NbglGenericReview, NbglPageContent,
     NbglStatus, TagValueList, TuneIndex,
 };
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::{
     bitmaps::{CROSSMARK, EYE, VALIDATE_14},
     gadgets::{Field, MultiFieldReview},
@@ -61,7 +69,7 @@ pub fn ui_display(prefix: &mut parsing::types::transaction::prefix::Prefix) -> b
     let msg_before = "View header";
     let msg_after = "Continue to actions";
 
-    #[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+    #[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
     {
         let binding = [msg_before];
 
@@ -77,7 +85,11 @@ pub fn ui_display(prefix: &mut parsing::types::transaction::prefix::Prefix) -> b
 
         my_review.show()
     }
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     {
         let centered_info = CenteredInfo::new(
             msg_before,
