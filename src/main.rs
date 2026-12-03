@@ -259,7 +259,11 @@ impl TryFrom<ApduHeader> for Instruction {
     }
 }
 
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::init_comm;
 
 mod swap;
@@ -276,7 +280,11 @@ extern "C" fn sample_main(arg0: u32) {
 
         let mut comm = Comm::new();
 
-        #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+        #[cfg(any(
+            ledger_device = "stax",
+            ledger_device = "flex",
+            ledger_device = "apex_p"
+        ))]
         init_comm(&mut comm);
 
         settings::init();

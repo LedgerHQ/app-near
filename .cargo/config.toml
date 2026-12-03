@@ -1,5 +1,9 @@
 [target.nanosplus]
 runner = "speculos --model=nanosp --display=headless"
+# `cargo ledger` builds on the built-in triples and passes the `ledger_device` cfg itself.
+# The unit tests (`cargo test --target nanosplus`) build on the custom target spec, which
+# needs it here.
+rustflags = ['--cfg=ledger_device="nanosplus"']
 
 [build]
 target = "nanosplus"

@@ -9,12 +9,20 @@ use numtoa::NumToA;
 use crate::app_ui::aliases::U32Buffer;
 use crate::{settings, AppSW};
 
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use crate::app_ui::logo::WARNING_GLYPH;
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::{NbglChoice, NbglStatus};
 
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::{
     bitmaps::{CROSSMARK, VALIDATE_14, WARNING},
     gadgets::{clear_screen, MultiFieldReview, Page},
@@ -64,7 +72,11 @@ pub fn approve(total_bytes: u32) -> Result<BlindSigned, AppSW> {
     Ok(BlindSigned { total_bytes })
 }
 
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 fn ui_blind_signing_disabled() {
     let go_to_settings = NbglChoice::new().glyph(&WARNING_GLYPH).show(
         "This transaction cannot be clear-signed",
@@ -79,7 +91,11 @@ fn ui_blind_signing_disabled() {
     }
 }
 
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 fn ui_blind_signing_warning() -> bool {
     let back_to_safety = NbglChoice::new().glyph(&WARNING_GLYPH).show(
         "Blind signing ahead",
@@ -93,13 +109,13 @@ fn ui_blind_signing_warning() -> bool {
     !back_to_safety
 }
 
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 fn ui_blind_signing_disabled() {
     clear_screen();
     Page::from((["Blind signing must be", "enabled in Settings"], &CROSSMARK)).place_and_wait();
 }
 
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 fn ui_blind_signing_warning() -> bool {
     MultiFieldReview::new(
         &[],

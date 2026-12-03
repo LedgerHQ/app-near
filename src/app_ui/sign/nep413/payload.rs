@@ -1,4 +1,8 @@
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use crate::app_ui::logo::NEAR_LOGO;
 use crate::{
     app_ui::fields_writer::FieldsWriter,
@@ -6,9 +10,13 @@ use crate::{
     sign_ui::blind_signing::{describe_size, BlindSigned, SizeBuffer},
     utils::types::review_field::ReviewField,
 };
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::{Field, NbglReview, NbglReviewStatus, StatusType};
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::{
     bitmaps::{CROSSMARK, EYE, VALIDATE_14},
     gadgets::{Field, MultiFieldReview},
@@ -118,7 +126,7 @@ pub fn ui_display(payload: &mut Payload, blind: Option<&BlindSigned>) -> bool {
     let mut field_context: FieldsContext = FieldsContext::new();
     format(payload, blind, &mut field_context, &mut field_writer);
 
-    #[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+    #[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
     {
         let my_review = MultiFieldReview::new(
             field_writer.get_fields(),
@@ -133,7 +141,11 @@ pub fn ui_display(payload: &mut Payload, blind: Option<&BlindSigned>) -> bool {
         my_review.show()
     }
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     {
         let review: NbglReview = NbglReview::new()
             .titles("Review NEP413 msg sign", "", "Sign message")

@@ -1,7 +1,11 @@
 use crate::utils::types::review_field::ReviewField;
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::Field;
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::gadgets::Field;
 
 use near_gas::GasBuffer;
@@ -101,9 +105,17 @@ pub fn format<'b, 'a: 'b>(
 ) {
     match kind.release_labels() {
         None => {
-            #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+            #[cfg(any(
+                ledger_device = "stax",
+                ledger_device = "flex",
+                ledger_device = "apex_p"
+            ))]
             let signer_title = "Stake with account";
-            #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+            #[cfg(not(any(
+                ledger_device = "stax",
+                ledger_device = "flex",
+                ledger_device = "apex_p"
+            )))]
             let signer_title = "Stake with acc";
 
             let signer_fields = ReviewField::from_capped_string(signer_id, signer_title);

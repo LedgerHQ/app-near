@@ -1,8 +1,16 @@
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use crate::app_ui::logo::NEAR_LOGO;
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::{Field, NbglReview, NbglReviewStatus, StatusType};
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::{
     bitmaps::{CROSSMARK, EYE, VALIDATE_14},
     gadgets::{Field, MultiFieldReview},
@@ -70,7 +78,7 @@ pub fn ui_display(suffix: &parsing::types::nep366_delegate_action::suffix::Suffi
 
     let msg_before = "View NEP366 suffix";
 
-    #[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+    #[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
     {
         let binding = [msg_before];
 
@@ -87,7 +95,11 @@ pub fn ui_display(suffix: &parsing::types::nep366_delegate_action::suffix::Suffi
         my_review.show()
     }
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     {
         let review: NbglReview = NbglReview::new()
             .titles(msg_before, "", "Sign transaction")
