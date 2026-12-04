@@ -3,9 +3,13 @@ use crate::{
     sign_ui::common::tx_public_key_context,
     utils::types::review_field::ReviewField,
 };
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::Field;
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::gadgets::Field;
 use near_token::TokenBuffer;
 
@@ -84,9 +88,17 @@ pub fn format_combined<'b, 'a: 'b>(
         .pub_key_context
         .format_public_key(&stake.public_key);
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     let title = "Stake with account";
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))]
     let title = "Stake with acc";
 
     let signer_fields = ReviewField::from_capped_string(signer_id, title);

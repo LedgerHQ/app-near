@@ -17,19 +17,27 @@
 
 use crate::app_ui::logo::NEAR_LOGO;
 use crate::settings;
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use core::sync::atomic::{AtomicBool, Ordering};
 use ledger_device_sdk::io::{Comm, Event};
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::{NbglHomeAndSettings, PageIndex};
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::bitmaps::{BACK, CERTIFICATE, COGGLE, DASHBOARD_X};
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::gadgets::{EventOrPageIndex, MultiPageMenu, Page};
 
 use crate::Instruction;
 
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 fn ui_about_menu(comm: &mut Comm) -> Event<Instruction> {
     let pages = [
         &Page::from((["NEAR", "(c) 2024 Ledger"], true)),
@@ -44,7 +52,7 @@ fn ui_about_menu(comm: &mut Comm) -> Event<Instruction> {
     }
 }
 
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 fn ui_settings_menu(comm: &mut Comm) -> Event<Instruction> {
     loop {
         let blind_signing = if settings::blind_signing_enabled() {
@@ -65,7 +73,7 @@ fn ui_settings_menu(comm: &mut Comm) -> Event<Instruction> {
     }
 }
 
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 pub fn ui_menu_main(comm: &mut Comm) -> Event<Instruction> {
     let pages = [
         // The from trait allows to create different styles of pages
@@ -89,13 +97,17 @@ pub fn ui_menu_main(comm: &mut Comm) -> Event<Instruction> {
 
 // `show` is deprecated since SDK 1.37 in favour of `show_and_return`; migrating changes when the
 // home screen is redrawn after each flow, so it is kept out of this change.
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 #[allow(deprecated)]
 pub fn ui_menu_main(_: &mut Comm) -> Event<Instruction> {
     let mut home = NbglHomeAndSettings::new()
         .glyph(&NEAR_LOGO)
         .infos("NEAR", env!("CARGO_PKG_VERSION"), env!("CARGO_PKG_AUTHORS"))
-        .settings(
+        .nvm_settings(
             settings::storage(),
             &[[
                 "Blind signing",
@@ -109,11 +121,19 @@ pub fn ui_menu_main(_: &mut Comm) -> Event<Instruction> {
 }
 
 /// Set when the user asks to go to the settings from a transaction that needs them.
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 static OPEN_SETTINGS: AtomicBool = AtomicBool::new(false);
 
 /// Opens the settings instead of the home page the next time the menu is shown.
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 pub fn open_settings_next() {
     OPEN_SETTINGS.store(true, Ordering::Relaxed);
 }

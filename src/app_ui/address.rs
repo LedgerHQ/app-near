@@ -15,23 +15,31 @@
  *  limitations under the License.
  *****************************************************************************/
 
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use crate::app_ui::logo::NEAR_LOGO;
 use crate::utils::crypto;
 use crate::AppSW;
 use fmt_buffer::Buffer;
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::{NbglAddressReview, NbglReviewStatus, StatusType};
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::bitmaps::{CROSSMARK, EYE, VALIDATE_14};
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::ui::gadgets::{Field, MultiFieldReview};
 
 pub fn ui_display_pk_base58(public_key: &crypto::PublicKeyBe) -> Result<bool, AppSW> {
     let mut out_buf = Buffer::<60>::new();
     public_key.display_str_base58(&mut out_buf)?;
 
-    #[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+    #[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
     {
         let my_field = [Field {
             name: "Public Key",
@@ -50,7 +58,11 @@ pub fn ui_display_pk_base58(public_key: &crypto::PublicKeyBe) -> Result<bool, Ap
         Ok(my_review.show())
     }
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     {
         let review: NbglAddressReview = NbglAddressReview::new()
             .glyph(&NEAR_LOGO)
@@ -71,7 +83,7 @@ pub fn ui_display_hex(public_key: &crypto::PublicKeyBe) -> Result<bool, AppSW> {
     let mut out_buf = [0u8; 64];
     let pbkey_str = public_key.display_str_hex(&mut out_buf);
 
-    #[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+    #[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
     {
         let my_field = [Field {
             name: "Wallet ID",
@@ -89,7 +101,11 @@ pub fn ui_display_hex(public_key: &crypto::PublicKeyBe) -> Result<bool, AppSW> {
         Ok(my_review.show())
     }
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     {
         let review: NbglAddressReview = NbglAddressReview::new()
             .glyph(&NEAR_LOGO)

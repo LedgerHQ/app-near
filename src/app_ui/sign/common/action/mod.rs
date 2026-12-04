@@ -3,15 +3,23 @@ use crate::sign_ui::blind_signing::{BlindSigned, SizeBuffer};
 use crate::{app_ui::fields_writer::FieldsWriter, handlers::common::action::ActionParams, parsing};
 use fmt_buffer::Buffer;
 
-#[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+#[cfg(not(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+)))]
 use crate::Instruction;
 use ledger_device_sdk::io::Comm;
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use ledger_device_sdk::nbgl::{
     CenteredInfo, CenteredInfoStyle, InfoButton, InfoLongPress, NbglChoice, NbglGenericReview,
     NbglPageContent, NbglStatus, TagValueList, TuneIndex,
 };
-#[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+#[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
 use ledger_device_sdk::{
     buttons::ButtonEvent,
     io::Event,
@@ -28,7 +36,11 @@ use numtoa::NumToA;
 
 use super::tx_public_key_context;
 
-#[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+#[cfg(any(
+    ledger_device = "stax",
+    ledger_device = "flex",
+    ledger_device = "apex_p"
+))]
 use core::ops::Not;
 
 use ledger_device_sdk::log;
@@ -210,7 +222,11 @@ pub fn ui_display_function_call_bin(
 }
 
 pub fn ui_display_delegate_error(#[allow(unused)] comm: &mut Comm) {
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))]
     {
         clear_screen();
 
@@ -230,7 +246,11 @@ pub fn ui_display_delegate_error(#[allow(unused)] comm: &mut Comm) {
             }
         }
     }
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     {
         let info_button = InfoButton::new(
             "Delegate action is not supported",
@@ -362,16 +382,32 @@ pub fn ui_display_stake_combined(
         &mut writer,
     );
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     let review_title = "Review transaction to deposit and stake NEAR";
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     let sign_title = "Sign transaction to deposit and stake NEAR?";
 
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))]
     let review_title = ["Review transaction to", "deposit and stake NEAR", ""];
 
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))]
     let sign_title = "Sign transaction?";
 
     ui_display_last_action(review_title, sign_title, &mut writer)
@@ -388,7 +424,11 @@ pub fn ui_display_fn_call_stake(
 ) -> bool {
     let (kind, amount_source) = stake_method_routing(method_name);
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     let review_title = match method_name {
         "deposit_and_stake" => "Review transaction to deposit and stake NEAR",
         "stake" => "Review transaction to stake NEAR",
@@ -397,7 +437,11 @@ pub fn ui_display_fn_call_stake(
         _ => "Review transaction",
     };
 
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))]
     let review_title = match method_name {
         "deposit_and_stake" => ["Review transaction to", "deposit and stake NEAR", ""],
         "stake" => ["Review transaction to", "stake NEAR", ""],
@@ -406,7 +450,11 @@ pub fn ui_display_fn_call_stake(
         _ => ["Review transaction", "", ""],
     };
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     let sign_title = match method_name {
         "deposit_and_stake" => "Sign transaction to deposit and stake NEAR?",
         "stake" => "Sign transaction to stake NEAR?",
@@ -415,7 +463,11 @@ pub fn ui_display_fn_call_stake(
         _ => "Sign transaction",
     };
 
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))]
     let sign_title = match method_name {
         "deposit_and_stake" | "stake" => "Sign transaction?",
         "unstake" | "withdraw" | "unstake_all" | "withdraw_all" => "Sign transaction?",
@@ -460,15 +512,32 @@ pub fn ui_display_fn_call_stake(
 /// `review_title` is the header shown before the fields; `sign_title` is the confirm label.
 fn ui_display_last_action<
     const N: usize,
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))] const L: usize,
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))] const L: usize,
 >(
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))] review_title: &str,
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
+    review_title: &str,
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))]
     review_title: [&str; L],
     sign_title: &str,
     writer: &mut FieldsWriter<'_, N>,
 ) -> bool {
-    #[cfg(not(any(target_os = "stax", target_os = "flex", target_os = "apex_p")))]
+    #[cfg(not(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    )))]
     {
         let my_review = MultiFieldReview::new(
             writer.get_fields(),
@@ -482,7 +551,11 @@ fn ui_display_last_action<
         my_review.show()
     }
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     {
         let centered_info = CenteredInfo::new(
             review_title,
@@ -557,7 +630,7 @@ pub fn ui_display_common<const N: usize>(
 
     let msg_after = if is_last { last_msg } else { next_msg };
 
-    #[cfg(any(target_os = "nanox", target_os = "nanosplus"))]
+    #[cfg(any(ledger_device = "nanox", ledger_device = "nanosplus"))]
     {
         let binding = [msg_before];
 
@@ -574,7 +647,11 @@ pub fn ui_display_common<const N: usize>(
         my_review.show()
     }
 
-    #[cfg(any(target_os = "stax", target_os = "flex", target_os = "apex_p"))]
+    #[cfg(any(
+        ledger_device = "stax",
+        ledger_device = "flex",
+        ledger_device = "apex_p"
+    ))]
     {
         let centered_info = CenteredInfo::new(
             msg_before,
